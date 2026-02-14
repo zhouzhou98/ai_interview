@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhou.interview.mapper.AppAnswerModelMapper">
+  <resultMap id="BaseResultMap" type="com.zhou.interview.entity.model.AppAnswerModel">
+    <!--@mbg.generated-->
+    <!--@Table ai_interview_app_answer-->
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="app_result_id" jdbcType="BIGINT" property="appResultId" />
+    <result column="question_idx" jdbcType="INTEGER" property="questionIdx" />
+    <result column="question" jdbcType="LONGVARCHAR" property="question" />
+    <result column="category" jdbcType="VARCHAR" property="category" />
+    <result column="answer" jdbcType="LONGVARCHAR" property="answer" />
+    <result column="score" jdbcType="DECIMAL" property="score" />
+    <result column="feedback" jdbcType="LONGVARCHAR" property="feedback" />
+    <result column="reference_answer" jdbcType="LONGVARCHAR" property="referenceAnswer" />
+    <result column="key_point" jdbcType="VARCHAR" property="keyPoint" />
+    <result column="created_at" jdbcType="TIMESTAMP" property="createdAt" />
+    <result column="updated_at" jdbcType="TIMESTAMP" property="updatedAt" />
+    <result column="data_version" jdbcType="INTEGER" property="dataVersion" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    id, app_result_id, question_idx, question, category, answer, score, feedback, reference_answer,
+    key_point, created_at, updated_at, data_version
+  </sql>
+</mapper>

@@ -1,0 +1,56 @@
+{
+  "code": 200,
+  "data": [
+    {
+      "question": "在你的量化金融交易系统中，你提到使用 MidwayJS、Redis、RocketMQ、SSE 等技术实现了每秒约10万条证券行情数据的实时采集与存储。请详细说明这个高并发数据采集系统的整体架构设计，并重点解释你是如何保证数据不丢失、不重复，以及如何应对东方财富长连接可能出现的断连或数据积压问题的？",
+      "type": "PROJECT",
+      "category": "项目经历 - 高并发数据采集"
+    },
+    {
+      "question": "在睿观AI侵权检测系统中，你负责构建了基于 FastAPI + LLM + Milvus 的“小睿智能检测助手”。请阐述你如何设计 RAG（检索增强生成）流程来优化侵权分析的生成逻辑？具体在 Prompt 模板迭代和上下文注入机制上，你遇到了哪些挑战，又是如何解决的？",
+      "type": "PROJECT",
+      "category": "项目经历 - AI应用与RAG"
+    },
+    {
+      "question": "你在南瓜优选项目中提到负责数据库语句优化和索引优化。假设有一个商品订单表，查询场景非常复杂，包括按用户ID、订单状态、时间范围、商品名称模糊匹配等多条件组合查询。请描述你会如何设计索引策略来应对这种多维度查询，并解释为什么这样设计。如果出现索引失效的情况，你会如何排查？",
+      "type": "MYSQL",
+      "category": "MySQL - 索引设计与优化"
+    },
+    {
+      "question": "在你的量化系统中，运营人员会导入各类证券的交易流水信息，并需要查看实时盈亏、持仓变化等。这涉及到大量的数据写入和复杂的关联查询。请谈谈你在数据库表结构设计上是如何考虑的？例如，如何平衡范式与反范式设计？在事务隔离级别的选择上，对于这类金融数据系统，你会选择哪个级别，为什么？",
+      "type": "MYSQL",
+      "category": "MySQL - 表设计与事务"
+    },
+    {
+      "question": "你在南瓜优选项目中提到使用 Redisson 分布式锁解决重复支付问题，实现业务幂等。请详细说明你实现的分布式锁的具体方案，包括锁的粒度（Key的设计）、锁的持有时间、以及如何实现可靠的锁续期（WatchDog机制）？如果 Redis 主从切换导致锁失效，你的方案如何应对？",
+      "type": "REDIS",
+      "category": "Redis - 分布式锁与幂等"
+    },
+    {
+      "question": "在睿观AI系统的数据全链路处理中，数据最终会入湖仓并索引到 ES/Milvus。在这个过程中，Redis 可能被用于哪些环节（例如缓存、消息队列、去重等）？请结合你的项目经验，谈谈在高并发写入场景下，你如何设计 Redis 的缓存策略（如淘汰策略、持久化选择）来保证性能和数据的可靠性？",
+      "type": "REDIS",
+      "category": "Redis - 缓存策略与高并发"
+    },
+    {
+      "question": "简历中提到你具备 JVM 调优与 OOM 排查实战经验。请描述一次你实际处理过的 OOM（OutOfMemoryError）问题的完整排查过程。你使用了哪些工具（如 jstat, jmap, MAT）？最终定位到的根本原因是什么（例如内存泄漏、不合理的大对象分配等）？你是如何解决并验证修复效果的？",
+      "type": "JAVA_BASIC",
+      "category": "Java基础 - JVM调优与OOM排查"
+    },
+    {
+      "question": "你提到深入理解 Java 集合。HashMap 是高频使用的集合类。请详细说明 HashMap 在 JDK 1.8 中的 put 方法执行流程，包括哈希计算、解决哈希冲突的链表和红黑树转换机制（树化阈值、退化阈值）。在多线程环境下，HashMap 为什么不是线程安全的？ConcurrentHashMap 在 JDK 1.8 中是如何保证线程安全的？",
+      "type": "JAVA_COLLECTION",
+      "category": "Java集合 - HashMap与ConcurrentHashMap"
+    },
+    {
+      "question": "你的量化数据采集系统需要处理每秒10万级的数据，这必然涉及高并发编程。请说明你在项目中是如何使用线程池的？你如何根据业务特性（I/O密集型 vs CPU密集型）配置核心参数（corePoolSize, maximumPoolSize, workQueue）？如果任务执行时间过长导致线程池积压，你会如何监控和应对？",
+      "type": "JAVA_CONCURRENT",
+      "category": "Java并发 - 线程池应用与调优"
+    },
+    {
+      "question": "你提到封装了阿里云 RocketMQ Starter 以提升团队开发效率。请从 Spring Boot 自动配置的原理出发，解释你是如何自定义一个 Starter 的？需要定义哪些关键组件（如自动配置类、配置属性类）？如何确保你的 Starter 在引入项目时能够被正确加载，并且其 Bean 的加载顺序符合业务要求？",
+      "type": "SPRING_BOOT",
+      "category": "Spring Boot - Starter封装与自动配置"
+    }
+  ],
+  "msg": "success"
+}

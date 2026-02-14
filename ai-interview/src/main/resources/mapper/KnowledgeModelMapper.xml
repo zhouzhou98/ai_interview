@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhou.interview.mapper.KnowledgeModelMapper">
+  <resultMap id="BaseResultMap" type="com.zhou.interview.entity.model.KnowledgeModel">
+    <!--@mbg.generated-->
+    <!--@Table ai_interview_knowledge-->
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="file_hash" jdbcType="VARCHAR" property="fileHash" />
+    <result column="filename" jdbcType="VARCHAR" property="filename" />
+    <result column="category" jdbcType="VARCHAR" property="category" />
+    <result column="original_filename" jdbcType="VARCHAR" property="originalFilename" />
+    <result column="file_size" jdbcType="VARCHAR" property="fileSize" />
+    <result column="content_type" jdbcType="VARCHAR" property="contentType" />
+    <result column="oss_url" jdbcType="LONGVARCHAR" property="ossUrl" />
+    <result column="vector_status" jdbcType="TINYINT" property="vectorStatus" />
+    <result column="vector_error" jdbcType="LONGVARCHAR" property="vectorError" />
+    <result column="chunk_count" jdbcType="INTEGER" property="chunkCount" />
+    <result column="created_at" jdbcType="TIMESTAMP" property="createdAt" />
+    <result column="updated_at" jdbcType="TIMESTAMP" property="updatedAt" />
+    <result column="data_version" jdbcType="INTEGER" property="dataVersion" />
+    <result column="content" jdbcType="VARCHAR" property="content" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    id, file_hash, filename, category, original_filename, file_size, content_type, oss_url, 
+    vector_status, vector_error, chunk_count, created_at, updated_at,
+    data_version, content
+  </sql>
+</mapper>

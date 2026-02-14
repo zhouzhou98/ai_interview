@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhou.interview.mapper.ResumeModelMapper">
+  <resultMap id="BaseResultMap" type="com.zhou.interview.entity.model.ResumeModel">
+    <!--@mbg.generated-->
+    <!--@Table ai_interview_resume-->
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="user_id" jdbcType="BIGINT" property="userId" />
+    <result column="file_hash" jdbcType="VARCHAR" property="fileHash" />
+    <result column="original_file_name" jdbcType="VARCHAR" property="originalFileName" />
+    <result column="file_size" jdbcType="VARCHAR" property="fileSize" />
+    <result column="content_type" jdbcType="VARCHAR" property="contentType" />
+    <result column="oss_url" jdbcType="LONGVARCHAR" property="ossUrl" />
+    <result column="resume_text" jdbcType="LONGVARCHAR" property="resumeText" />
+    <result column="analyze_status" jdbcType="INTEGER" property="analyzeStatus" />
+    <result column="analyze_error_msg" jdbcType="LONGVARCHAR" property="analyzeErrorMsg" />
+    <result column="created_at" jdbcType="TIMESTAMP" property="createdAt" />
+    <result column="updated_at" jdbcType="TIMESTAMP" property="updatedAt" />
+    <result column="data_version" jdbcType="INTEGER" property="dataVersion" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    id, user_id, file_hash, original_file_name, file_size, content_type, oss_url, resume_text, 
+    analyze_status, analyze_error_msg, created_at, updated_at, data_version
+  </sql>
+</mapper>

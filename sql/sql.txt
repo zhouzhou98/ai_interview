@@ -1,0 +1,143 @@
+CREATE TABLE `ai_interview_app` (
+  `id` bigint NOT NULL COMMENT '主键',
+  `user_id` bigint DEFAULT NULL COMMENT '用户id',
+  `title` varchar(128) DEFAULT NULL COMMENT '标题',
+  `status` int NOT NULL DEFAULT '0' COMMENT '0 CREATED 1 IN_PROGRESS 2 COMPLETED 3 EVALUATED',
+  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `data_version` int NOT NULL DEFAULT '0' COMMENT '版本号',
+  PRIMARY KEY (`id`),
+  KEY `ai_interview_app_user_id_index` (`user_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='聊天会话应用'
+
+CREATE TABLE `ai_interview_app_answer` (
+  `id` bigint NOT NULL COMMENT '主键',
+  `app_result_id` bigint DEFAULT NULL COMMENT '应用id',
+  `question_idx` int DEFAULT NULL COMMENT '问题索引',
+  `question` text COMMENT '问题',
+  `category` varchar(128) DEFAULT NULL COMMENT '问题类别',
+  `answer` text COMMENT '用户回答',
+  `score` decimal(16,2) DEFAULT NULL COMMENT '评分',
+  `feedback` text COMMENT '反馈',
+  `reference_answer` text COMMENT '参考答案',
+  `key_point` text COMMENT '关键点',
+  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `data_version` int NOT NULL DEFAULT '0' COMMENT '版本号',
+  PRIMARY KEY (`id`),
+  KEY `ai_interview_app_answer_app_result_id_index` (`app_result_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='面试回复数据记录'
+
+CREATE TABLE `ai_interview_app_knowledge` (
+  `app_id` bigint NOT NULL COMMENT '应用id',
+  `knowledge_id` bigint NOT NULL COMMENT '知识库id',
+  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `data_version` int NOT NULL DEFAULT '0' COMMENT '版本号',
+  PRIMARY KEY (`app_id`,`knowledge_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+
+CREATE TABLE `ai_interview_app_result` (
+  `id` bigint NOT NULL COMMENT '主键',
+  `app_id` bigint DEFAULT NULL COMMENT '应用id',
+  `resume_id` bigint DEFAULT NULL COMMENT '简历id',
+  `total_question` int DEFAULT '0' COMMENT '问题总数',
+  `current_question_idx` int DEFAULT '0' COMMENT '当前问题索引',
+  `status` int DEFAULT NULL COMMENT '''0 CREATED 1 IN_PROGRESS 2 COMPLETED 3 EVALUATED''',
+  `question` json DEFAULT NULL COMMENT '问题列表',
+  `overall_score` decimal(16,2) DEFAULT NULL COMMENT '总分',
+  `overall_feedback` text COMMENT '总体评价',
+  `strength` text COMMENT '优势',
+  `suggetion` text COMMENT '改进建议',
+  `reference_answer` text COMMENT '参考答案',
+  `evaluate_status` int DEFAULT NULL COMMENT '评估状态',
+  `evaluate_error` text COMMENT '评估错误信息',
+  `categroy_score` text COMMENT '各个分类的分数',
+  `improvement` text COMMENT '提升',
+  `completed_at` datetime DEFAULT NULL COMMENT '完成时间',
+  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `data_version` int NOT NULL DEFAULT '0' COMMENT '版本号',
+  PRIMARY KEY (`id`),
+  KEY `ai_interview_app_result_app_id_index` (`app_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+
+CREATE TABLE `ai_interview_chat_history` (
+  `id` bigint NOT NULL COMMENT '主键',
+  `app_id` bigint NOT NULL COMMENT '会话应用id',
+  `content` text COMMENT '消息内容',
+  `chat_type` int NOT NULL DEFAULT '0' COMMENT '0 用户 1 ai',
+  `is_completed` int NOT NULL DEFAULT '0' COMMENT '0 未完成 1 完成',
+  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '创建时间',
+  `data_version` int NOT NULL DEFAULT '0' COMMENT '版本号',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+
+CREATE TABLE `ai_interview_knowledge` (
+  `id` bigint NOT NULL COMMENT '主键',
+  `file_hash` varchar(64) DEFAULT NULL COMMENT '文件哈希',
+  `filename` varchar(128) DEFAULT NULL COMMENT '文件名',
+  `category` varchar(32) DEFAULT NULL COMMENT '分类 / 分组',
+  `original_filename` varchar(128) DEFAULT NULL COMMENT '原始文件名',
+  `file_size` varchar(64) DEFAULT NULL COMMENT '文件大小',
+  `content_type` varchar(32) DEFAULT NULL COMMENT '文件类型',
+  `oss_url` text COMMENT 'oss路径',
+  `vector_status` tinyint NOT NULL DEFAULT '0' COMMENT '向量化状态',
+  `vector_error` text COMMENT '向量化错误信息',
+  `chunk_count` int DEFAULT NULL COMMENT '分块数量',
+  `content` longtext COMMENT 'pdf内容',
+  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `data_version` int NOT NULL DEFAULT '0' COMMENT '版本号',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `ai_interview_knowledge_file_hash_uindex` (`file_hash`),
+  KEY `ai_interview_knowledge_category_index` (`category`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='知识库'
+
+CREATE TABLE `ai_interview_resume` (
+  `id` bigint NOT NULL COMMENT '主键',
+  `user_id` bigint DEFAULT NULL COMMENT '用户主键',
+  `file_hash` varchar(64) DEFAULT NULL COMMENT '文件内容的SHA-256哈希值',
+  `original_file_name` varchar(256) DEFAULT NULL COMMENT '原始文件名',
+  `file_size` varchar(128) DEFAULT NULL COMMENT '文件大小',
+  `content_type` varchar(64) DEFAULT NULL COMMENT '文件类型',
+  `oss_url` text COMMENT 'oss路径',
+  `resume_text` text COMMENT '解析后的简历文本',
+  `analyze_status` int NOT NULL DEFAULT '0' COMMENT '分析状态',
+  `analyze_error_msg` text COMMENT '分析错误信息',
+  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `data_version` int NOT NULL DEFAULT '0' COMMENT '版本号',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `ai_interview_resume_user_id_file_hash_uindex` (`user_id`,`file_hash`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='ai简历表'
+
+CREATE TABLE `ai_interview_resume_analyze` (
+  `resume_id` bigint NOT NULL COMMENT '简历id',
+  `overall_score` decimal(11,2) NOT NULL COMMENT '总分',
+  `content_score` decimal(11,2) DEFAULT NULL COMMENT '内容完整性',
+  `structure_score` decimal(11,2) DEFAULT NULL COMMENT '结构清晰度',
+  `skill_match_score` decimal(11,2) DEFAULT NULL COMMENT '技能匹配度',
+  `expression_score` decimal(11,2) DEFAULT NULL COMMENT '表达专业性',
+  `project_score` decimal(11,2) DEFAULT NULL COMMENT '项目经验',
+  `summary` text NOT NULL COMMENT '简历摘要',
+  `strengths` json DEFAULT NULL COMMENT '有点列表',
+  `suggetions` json DEFAULT NULL COMMENT '改进建议',
+  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `data_version` int DEFAULT '0' COMMENT '版本号',
+  PRIMARY KEY (`resume_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='简历评测结果表'
+
+CREATE TABLE `ai_interview_user` (
+  `id` bigint NOT NULL COMMENT '主键',
+  `username` varchar(32) DEFAULT NULL COMMENT '用户名',
+  `password` varchar(32) DEFAULT NULL COMMENT '密码',
+  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `data_version` int NOT NULL DEFAULT '0' COMMENT '版本号',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `ai_interview_user_pk_2` (`username`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+

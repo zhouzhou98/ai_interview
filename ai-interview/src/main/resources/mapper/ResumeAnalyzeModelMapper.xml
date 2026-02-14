@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhou.interview.mapper.ResumeAnalyzeModelMapper">
+  <resultMap id="BaseResultMap" type="com.zhou.interview.entity.model.ResumeAnalyzeModel">
+    <!--@mbg.generated-->
+    <!--@Table ai_interview_resume_analyze-->
+    <id column="resume_id" jdbcType="BIGINT" property="resumeId" />
+    <result column="overall_score" jdbcType="DECIMAL" property="overallScore" />
+    <result column="content_score" jdbcType="DECIMAL" property="contentScore" />
+    <result column="structure_score" jdbcType="DECIMAL" property="structureScore" />
+    <result column="skill_match_score" jdbcType="DECIMAL" property="skillMatchScore" />
+    <result column="expression_score" jdbcType="DECIMAL" property="expressionScore" />
+    <result column="project_score" jdbcType="DECIMAL" property="projectScore" />
+    <result column="summary" jdbcType="LONGVARCHAR" property="summary" />
+    <result column="strengths" jdbcType="VARCHAR" property="strengths" />
+    <result column="suggetions" jdbcType="VARCHAR" property="suggetions" />
+    <result column="created_at" jdbcType="TIMESTAMP" property="createdAt" />
+    <result column="updated_at" jdbcType="TIMESTAMP" property="updatedAt" />
+    <result column="data_version" jdbcType="INTEGER" property="dataVersion" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    resume_id, overall_score, content_score, structure_score, skill_match_score, expression_score, 
+    project_score, summary, strengths, suggetions, created_at, updated_at, data_version
+  </sql>
+</mapper>
